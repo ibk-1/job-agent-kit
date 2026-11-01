@@ -1,0 +1,16 @@
+# Personal data never goes into this repo (root-level files in your JobHunt folder)
+/PROFILE.md
+/STRATEGY.md
+/SCHEDULED_PROMPT.md
+/profile.json
+/tracker.csv
+/watchlist.csv
+/sources.md
+/cv/
+/references/
+/applications/
+/daily/
+/linkedin/
+*.pdf
+__pycache__/
+.DS_Store

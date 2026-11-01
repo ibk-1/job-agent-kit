@@ -1,0 +1,217 @@
+<!-- Job Application Board. Publish with the Artifact tool, capabilities {"db":{},"user":{}}. Starts empty. -->
+<title>Job Application Board</title>
+<style>
+:root{
+  --bg:#f6f5f2;--card:#ffffff;--ink:#1d1d1b;--muted:#6b6a65;--line:#e4e2dc;
+  --accent:#2f5d50;--accent-soft:#e3eee9;--warn:#a5481e;--warn-soft:#f8e6dc;
+  --chip:#efede8;--blue:#2d4f86;--blue-soft:#e3eaf6;--pre:#faf9f6;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#161615;--card:#1f1f1d;--ink:#ecebe6;--muted:#9c9a93;--line:#33322f;
+  --accent:#8cc5b1;--accent-soft:#22332d;--warn:#f0a07a;--warn-soft:#3a271e;
+  --chip:#2a2a27;--blue:#9db8e6;--blue-soft:#232c3b;--pre:#1a1a18;}}
+:root[data-theme="dark"]{
+  --bg:#161615;--card:#1f1f1d;--ink:#ecebe6;--muted:#9c9a93;--line:#33322f;
+  --accent:#8cc5b1;--accent-soft:#22332d;--warn:#f0a07a;--warn-soft:#3a271e;
+  --chip:#2a2a27;--blue:#9db8e6;--blue-soft:#232c3b;--pre:#1a1a18;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:92px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.head{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+.head:hover{background:color-mix(in srgb,var(--chip) 50%,transparent)}
+.prio{width:10px;height:10px;border-radius:50%;background:var(--line);justify-self:center}
+.prio.p1{background:var(--accent)}
+.prio.p2{background:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.co{font-weight:650}
+.role{color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.chip{background:var(--chip);color:var(--muted);border-radius:6px;padding:1px 7px;font-size:12px;white-space:nowrap}
+.chip.ch-email{background:var(--blue-soft);color:var(--blue)}
+.chip.ch-portal{background:var(--accent-soft);color:var(--accent)}
+.chip.due{background:var(--warn-soft);color:var(--warn);font-weight:600}
+select.status{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--card);color:var(--ink)}
+select.status[data-s="applied"]{background:var(--accent-soft);color:var(--accent)}
+select.status[data-s="interview"],select.status[data-s="offer"]{background:var(--blue-soft);color:var(--blue)}
+select.status[data-s="rejected"],select.status[data-s="skipped"]{color:var(--muted)}
+.body{display:none;border-top:1px solid var(--line);padding:14px 16px 16px}
+.row.open .body{display:block}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:14px;margin-bottom:12px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;word-break:break-word}
+.btn{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;padding:3px 9px;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.ok{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+a.btn{text-decoration:none;display:inline-block}
+.msgbar{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
+.msgbar span{font-size:13px;color:var(--muted)}
+pre.msg{white-space:pre-wrap;font:14px/1.5 inherit;font-family:inherit;background:var(--pre);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 12px;max-height:420px;overflow:auto}
+.att{margin:0;padding-left:18px;font-size:13px}
+.att li{margin-bottom:2px}
+.att code{font-size:12px;background:var(--chip);padding:1px 5px;border-radius:5px;word-break:break-all}
+textarea.notes{width:100%;min-height:54px;font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--card);color:var(--ink);resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.empty,.notice{color:var(--muted);text-align:center;padding:30px 10px}
+.latest{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+.latest b{color:var(--accent)}
+.latest.stale{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.latest.stale b{color:var(--warn)}
+.latest p{margin:4px 0 0;white-space:pre-wrap}
+.chip.new{background:var(--accent);color:var(--bg);font-weight:600}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:620px){
+  .head{grid-template-columns:14px 1fr;gap:10px}
+  .head select{grid-column:2;justify-self:start}
+  .kv{grid-template-columns:1fr;gap:2px}
+  .kv dt{margin-top:6px}
+}
+</style>
+
+<div class="wrap">
+  <h1>Applications</h1>
+  <p class="sub">Open a row, copy the message, attach the files listed, send it yourself, then set the status to Applied.</p>
+  <div id="latest"></div>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"><div class="notice">Loading…</div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STATUSES=[["todo","To apply"],["check","Check first"],["applied","Applied"],["interview","Interview"],["offer","Offer"],["rejected","Rejected"],["skipped","Skipped"]];
+const TABS=[["open","To apply"],["check","Check first"],["applied","Applied"],["live","Interviews"],["all","All"]];
+let jobs=[],tab="open",openIds=new Set(),db=null,readOnly=false;
+try{tab=localStorage.getItem("jab-tab")||"open"}catch(e){}
+
+const $=s=>document.querySelector(s);
+function el(tag,attrs,...kids){const n=document.createElement(tag);for(const k in attrs||{}){if(k==="class")n.className=attrs[k];else if(k.startsWith("on"))n.addEventListener(k.slice(2),attrs[k]);else n.setAttribute(k,attrs[k])}for(const c of kids.flat()){if(c==null||c===false)continue;n.append(c.nodeType?c:document.createTextNode(String(c)))}return n}
+function toast(t){const n=$("#toast");n.textContent=t;n.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>n.classList.remove("on"),1600)}
+async function copy(text,label){
+  try{await navigator.clipboard.writeText(text);toast((label||"Text")+" copied")}
+  catch(e){const ta=el("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.append(ta);ta.select();try{document.execCommand("copy");toast((label||"Text")+" copied")}catch(_){toast("Copy failed, select the text manually")}ta.remove()}
+}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function daysLeft(dl){if(!dl)return null;const t=new Date(dl+"T23:59:00");return Math.ceil((t-new Date())/864e5)}
+function fmtDate(s){if(!s)return"";const[y,m,d]=s.split("-");return d+"."+m+"."+y}
+
+function inTab(j){
+  if(tab==="all")return true;
+  if(tab==="open")return j.status==="todo";
+  if(tab==="check")return j.status==="check";
+  if(tab==="applied")return j.status==="applied";
+  if(tab==="live")return j.status==="interview"||j.status==="offer";
+}
+function sortKey(a,b){
+  const pa=a.priority||3,pb=b.priority||3;if(pa!==pb)return pa-pb;
+  const da=a.deadline||"9999",dbb=b.deadline||"9999";if(da!==dbb)return da<dbb?-1:1;
+  return (a.company||"").localeCompare(b.company||"");
+}
+
+function renderStats(){
+  const c=s=>jobs.filter(j=>j.status===s).length;
+  const urgent=jobs.filter(j=>j.status==="todo"&&j.deadline&&daysLeft(j.deadline)<=5).length;
+  $("#stats").replaceChildren(
+    ...[[c("todo"),"to apply"],[c("applied"),"applied"],[c("interview")+c("offer"),"interviews"],[urgent,"deadline ≤ 5 days"]]
+    .map(([n,l])=>el("div",{class:"stat"},el("b",{},n),el("span",{},l))));
+  $("#tabs").replaceChildren(...TABS.map(([k,l])=>el("button",{class:"tab","aria-pressed":String(tab===k),onclick:()=>{tab=k;try{localStorage.setItem("jab-tab",k)}catch(e){}render()}},l)));
+}
+
+async function setStatus(j,s,sel){
+  const patch={status:s};
+  if(s==="applied"&&!j.applied_on)patch.applied_on=today();
+  sel.dataset.s=s;
+  try{await db.collection("jobs").doc(j.id).update(patch);toast("Saved")}
+  catch(e){toast(e&&e.code==="invalid_argument"?"You can't edit this board":"Couldn't save, try again");sel.value=j.status;sel.dataset.s=j.status}
+}
+let noteTimers={};
+function saveNotes(j,v){
+  clearTimeout(noteTimers[j.id]);
+  noteTimers[j.id]=setTimeout(async()=>{if(v===(j.notes||""))return;try{await db.collection("jobs").doc(j.id).update({notes:v});toast("Note saved")}catch(e){toast("Couldn't save the note")}},700);
+}
+
+function rowFor(j){
+  const dl=daysLeft(j.deadline);
+  const chips=[
+    j.added===today()&&j.status!=="applied"&&el("span",{class:"chip new"},"New today"),
+    el("span",{class:"chip ch-"+(j.channel==="email"?"email":"portal")},j.channel==="email"?"Email":"Portal"),
+    j.type&&el("span",{class:"chip"},j.type),
+    j.location&&el("span",{class:"chip"},j.location),
+    j.signal&&el("span",{class:"chip"},j.signal),
+    j.deadline&&el("span",{class:"chip"+(j.status==="todo"&&dl!==null&&dl<=5?" due":"")},"Deadline "+fmtDate(j.deadline)+(j.status==="todo"&&dl!==null&&dl>=0?" · "+dl+"d":"")),
+    j.salary&&el("span",{class:"chip"},j.salary),
+    j.status==="applied"&&j.applied_on&&el("span",{class:"chip"},"Applied "+fmtDate(j.applied_on)),
+  ];
+  const sel=el("select",{class:"status","aria-label":"Status","data-s":j.status,onclick:e=>e.stopPropagation()},
+    ...STATUSES.map(([v,l])=>{const o=el("option",{value:v},l);if(v===j.status)o.selected=true;return o}));
+  if(!db||readOnly)sel.disabled=true;
+  sel.addEventListener("change",()=>setStatus(j,sel.value,sel));
+
+  const row=el("div",{class:"row"+(openIds.has(j.id)?" open":"")});
+  const head=el("div",{class:"head",onclick:()=>{row.classList.toggle("open");row.classList.contains("open")?openIds.add(j.id):openIds.delete(j.id)}},
+    el("div",{class:"prio p"+(j.priority||3),title:"Priority "+(j.priority||3)}),
+    el("div",{},el("div",{},el("span",{class:"co"},j.company)," · ",el("span",{class:"role"},j.role)),el("div",{class:"meta"},...chips)),
+    sel);
+
+  const kv=el("dl",{class:"kv"});
+  const add=(k,v,copyLabel)=>{if(!v)return;kv.append(el("dt",{},k),el("dd",{},el("span",{},v),copyLabel&&el("button",{class:"btn",onclick:()=>copy(v,copyLabel)},"Copy")))};
+  if(j.channel==="email"){add("Send to",j.to,"Address");add("Subject",j.subject,"Subject")}
+  add("Contact",j.contact);
+  add("How",j.how);
+  add("Source",j.source);
+  if(j.attach&&j.attach.length){kv.append(el("dt",{},"Attach"),el("dd",{},el("ul",{class:"att"},...j.attach.map(p=>el("li",{},el("code",{},p.split("/").pop()),el("div",{style:"font-size:11px;color:var(--muted)"},p.replace(/\/[^/]+$/,"/"))))))) }
+
+  const actions=el("div",{class:"actions"},
+    j.link&&el("a",{class:"btn",href:j.link,target:"_blank",rel:"noopener"},"Open posting ↗"),
+    j.message&&el("button",{class:"btn primary",onclick:()=>copy(j.message,"Message")},"Copy message"),
+    j.status==="todo"&&db&&!readOnly&&el("button",{class:"btn ok",onclick:()=>{sel.value="applied";setStatus(j,"applied",sel)}},"Mark applied"));
+
+  const notes=el("textarea",{class:"notes",placeholder:"Notes (who you talked to, follow-up date…)"});
+  notes.value=j.notes||"";
+  if(!db||readOnly)notes.disabled=true;
+  notes.addEventListener("input",()=>saveNotes(j,notes.value));
+
+  const body=el("div",{class:"body"},kv,actions,
+    j.message&&el("div",{class:"msgbar"},el("span",{},j.channel==="email"?"Email body":"Message / cover note"),el("button",{class:"btn",onclick:()=>copy(j.message,"Message")},"Copy")),
+    j.message&&el("pre",{class:"msg"},j.message),
+    notes);
+  row.append(head,body);
+  return row;
+}
+
+function render(){
+  renderStats();
+  const list=jobs.filter(inTab).sort(sortKey);
+  $("#list").replaceChildren(...(list.length?list.map(rowFor):[el("div",{class:"empty"},tab==="open"?"Nothing left to apply for. New jobs from the daily search will show up here.":"Nothing here yet.")]));
+}
+
+(async()=>{
+  db=await claude.use("db");
+  if(!db){$("#list").replaceChildren(el("div",{class:"notice"},"This board needs to be opened in Claude to load the jobs."));return}
+  try{const u=await claude.use("user");if(u){const c=await u.can("data.write");if(c===false)readOnly=true}}catch(e){}
+  db.doc("meta/latest").onSnapshot(s=>{
+    const box=$("#latest");
+    if(!s.exists){box.replaceChildren();return}
+    const d=s.data(),stale=d.date!==today();
+    box.className="latest"+(stale?" stale":"");
+    box.replaceChildren(
+      el("div",{},el("b",{},stale?"No search run yet today":"Today's search done"),
+        " · last run "+fmtDate(d.date)+(d.time?" at "+d.time:"")+(typeof d.new_count==="number"?" · "+d.new_count+" new on the board":"")),
+      d.summary&&el("p",{},d.summary));
+  },()=>{});
+  db.collection("jobs").onSnapshot(snap=>{
+    jobs=snap.docs.map(d=>Object.assign({id:d.id},d.data()));
+    const focused=document.activeElement&&document.activeElement.tagName==="TEXTAREA";
+    if(!focused)render();else renderStats();
+  },err=>{$("#list").replaceChildren(el("div",{class:"notice"},"Couldn't load the board ("+(err&&err.code||"error")+")."))});
+})();
+</script>

@@ -1,0 +1,63 @@
+{
+  "_comment": "Example only. During onboarding Claude writes your real profile.json from your CV and your answers. Every fact here must be true and also listed in PROFILE.md.",
+  "name": "Alex Example",
+  "contact": {
+    "city": "Hamburg",
+    "street": "Musterstraße 1",
+    "postcode_city": "20095 Hamburg",
+    "email": "alex.example@example.com",
+    "phone": "+49 170 0000000",
+    "links": {
+      "linkedin.com/in/alex-example": "https://www.linkedin.com/in/alex-example",
+      "github.com/alex-example": "https://github.com/alex-example"
+    }
+  },
+  "experience": [
+    {
+      "id": "acme",
+      "title": "Working Student, Supply Chain Analytics",
+      "company": "ACME Logistics GmbH",
+      "location": "Hamburg",
+      "dates": "04/2025 – 09/2026",
+      "bullets": [
+        "Built a weekly Excel and Power BI report for 40 warehouse KPIs, used by the operations leads.",
+        "Cleaned and merged supplier master data from three systems, removing <b>1,200</b> duplicates.",
+        "Supported the S&amp;OP meeting with demand forecasts in Python."
+      ]
+    },
+    {
+      "id": "shop",
+      "title": "Junior Engineer",
+      "company": "Example Manufacturing Pvt Ltd",
+      "location": "Pune, India",
+      "dates": "07/2022 – 08/2024",
+      "bullets": [
+        "Ran production planning for two assembly lines with SAP PP.",
+        "Cut changeover time by <b>18%</b> with a SMED project."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "thesis",
+      "name": "Inventory optimisation case study",
+      "url": "",
+      "summary": "Compared three reorder policies on two years of sales data, lowering simulated stock cost by 12%."
+    }
+  ],
+  "education": [
+    {
+      "degree": "M.Sc. Logistics, Infrastructure and Mobility",
+      "school": "Hamburg University of Technology",
+      "dates": "10/2024 – 09/2026 (expected)",
+      "current": true
+    },
+    {
+      "degree": "B.E. Mechanical Engineering",
+      "school": "Example University",
+      "dates": "2018 – 2022"
+    }
+  ],
+  "languages_on_cv": "English (fluent)",
+  "certificates": []
+}
